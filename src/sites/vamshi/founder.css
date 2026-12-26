@@ -1,0 +1,688 @@
+.founder {
+  --accent: #cf1c20;
+  --ink: #191614;
+  --muted: #564f4a;
+  --line: #dad5cd;
+  --display: "Instrument Serif", serif;
+  background: #fffefa;
+  color: var(--ink);
+  font:
+    16px/1.5 "Onest Variable",
+    sans-serif;
+  letter-spacing: -0.022em;
+}
+.founder section {
+  scroll-margin-top: 76px;
+}
+.founder .btn {
+  color: white;
+  background: var(--accent);
+  border-radius: 99px;
+  min-height: 46px;
+  font-weight: 550;
+}
+.founder .btn:hover {
+  opacity: 1;
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+.founder :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.founder h2 {
+  font-size: clamp(50px, 6.5vw, 104px);
+  font-weight: 550;
+  letter-spacing: -0.058em;
+  margin-bottom: 54px;
+}
+.founder em,
+.vkCover h1 span + span {
+  font: italic 400 1.18em/0.88 var(--display);
+  color: var(--accent);
+  letter-spacing: -0.045em;
+}
+.founder h3 {
+  font-size: clamp(24px, 2.3vw, 38px);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.founder p {
+  font-size: clamp(16px, 1.24vw, 20px);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.vkSection {
+  padding-block: clamp(74px, 8vw, 135px);
+}
+.vkHeader {
+  position: sticky;
+  top: 48px;
+  z-index: 15;
+  background: #fffefaf5;
+  backdrop-filter: blur(16px);
+}
+.vkHeader .wrap,
+.vkHeader nav,
+.vkActions,
+.vkFooter,
+.vkNetworks,
+.vkControls {
+  display: flex;
+  align-items: center;
+}
+.vkHeader .wrap,
+.vkFooter {
+  height: 82px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.vkHeader svg,
+.vkFooter > a svg {
+  color: var(--accent);
+  width: 54px;
+}
+.vkHeader nav {
+  gap: 3.7vw;
+  font-size: 15px;
+  font-weight: 530;
+}
+.vkHeader nav a:hover,
+.vkNetworks a:hover,
+.vkList button:hover,
+.vkSocial button:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+.vkCover {
+  display: grid;
+  grid-template-columns: 48% 51%;
+  gap: 1%;
+  align-items: center;
+  padding-block: clamp(36px, 4vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+.vkCover [lang] {
+  font:
+    600 clamp(17px, 1.5vw, 24px) "Noto Serif Telugu",
+    serif;
+  color: var(--accent);
+}
+.vkCover h1 {
+  font-size: min(9.7vw, 144px);
+  letter-spacing: -0.068em;
+  line-height: 0.95;
+  font-weight: 590;
+  margin: 20px 0 30px;
+}
+.vkCover h1 span {
+  display: block;
+}
+.vkCover p {
+  max-width: 35ch;
+  font-size: clamp(16px, 1.38vw, 21px);
+}
+.vkCover p a {
+  font-weight: 630;
+  color: var(--ink);
+}
+.vkActions {
+  margin-top: 32px;
+  gap: 24px;
+}
+.vkNetworks {
+  gap: 10px;
+}
+.vkNetworks a {
+  padding: 6px;
+}
+.vkCover figure {
+  border-radius: 5px;
+  overflow: hidden;
+}
+.vkCover img {
+  width: 100%;
+  height: auto;
+}
+.vkSocial,
+.vkBusiness,
+.vkContact {
+  display: grid;
+  grid-template-columns: 35% 58%;
+  gap: 7%;
+  align-items: start;
+}
+.vkSocial button,
+.vkList button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: clamp(25px, 2.7vw, 44px);
+  letter-spacing: -0.055em;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  transition: 0.35s;
+}
+.founder :is(.vkSocial, .vkList) button[aria-pressed="true"] {
+  color: var(--accent);
+  padding-left: 4%;
+}
+.vkSocial article {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 6%;
+  align-items: center;
+  min-height: 280px;
+}
+.vkSocial img {
+  width: 100%;
+  border-radius: 5px;
+}
+.vkSocial article p,
+.vkDetail p,
+.vkContact p,
+.founder details p {
+  margin: 16px 0 22px;
+}
+.vkSocial article div a,
+.vkDetail a,
+.vkContact > div:first-child a,
+.founder details a {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 570;
+  color: var(--accent);
+  border-bottom: 1px solid;
+  margin: 0 12px 6px 0;
+}
+.vkPost {
+  padding: 9%;
+  background: #f2ede6;
+  font: italic 30px/1.12 var(--display);
+  border-radius: 6px;
+}
+.vkPost :is(small, u) {
+  display: block;
+  font: 550 14px "Onest Variable";
+  margin-block: 15px;
+}
+.founder #Journey {
+  background: #be161b;
+  color: white;
+}
+.founder #Journey em,
+.founder #Journey p {
+  color: #fff6e9;
+}
+.vkYears {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.vkYears button {
+  font-size: clamp(15px, 1.6vw, 26px);
+  width: 12%;
+  padding-block: 12px 24px;
+  position: relative;
+}
+.vkYears:before,
+.vkYears i {
+  position: absolute;
+  bottom: 0;
+  left: 6%;
+  height: 2px;
+  width: 88%;
+  background: #fff5;
+  content: "";
+  transform-origin: left;
+}
+.vkYears i {
+  background: white;
+}
+.vkYears button:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  background: #be161b;
+  border: 2px solid white;
+  width: 12px;
+  height: 12px;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  transition: 0.4s;
+}
+.vkYears [aria-pressed="true"]:after {
+  background: white;
+  box-shadow: 0 0 0 7px #fff3;
+  transform: translateX(-50%) scale(1.4);
+}
+.vkWindow {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.vkFilm {
+  display: flex;
+  touch-action: pan-y;
+}
+.vkFilm article {
+  overflow: hidden;
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 46% 48%;
+  gap: 6%;
+  align-items: center;
+  padding-block: 48px;
+}
+.vkFilm b {
+  font: italic min(17vw, 238px)/1 var(--display);
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+.vkFilm h3 {
+  font-size: clamp(32px, 3.5vw, 59px);
+  margin-bottom: 14px;
+}
+.vkControls {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.vkControls button {
+  padding: 11px 24px;
+  border: 1px solid #fff9;
+  border-radius: 99px;
+  font-size: 14px;
+}
+.vkControls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.vkControls button:hover:enabled {
+  color: var(--accent);
+  background: white;
+}
+.vkBusiness {
+  grid-template-columns: 40% 48%;
+  gap: 12%;
+  margin-top: 90px;
+}
+.vkList small {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.vkDeck {
+  position: relative;
+  perspective: 1100px;
+  aspect-ratio: 1.78;
+  width: 90%;
+  margin: auto;
+}
+.vkCard {
+  position: absolute;
+  inset: 0;
+  color: white;
+  border-radius: 16px;
+  box-shadow:
+    0 15px 30px -12px #2a07074d,
+    inset 0 1px 2px #fff5;
+  cursor: grab;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.vkDetail {
+  padding: 46px 5% 0;
+  min-height: 245px;
+}
+.vkDetail h3 {
+  font-size: 22px;
+}
+.founder details {
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+  margin-top: 36px;
+}
+.founder details p {
+  max-width: none;
+}
+.vkContact {
+  grid-template-columns: 42% 51%;
+}
+#Speaking:has(.vkContact) {
+  background: #f5f1eb;
+}
+.vkContact h2 {
+  margin-bottom: 24px;
+}
+.vkContact :is(input, textarea) {
+  background: #fffefa;
+}
+.vkContact .btn svg {
+  display: none;
+}
+.vkFooter {
+  height: 112px;
+}
+@media (max-width: 990px) {
+  .vkActions {
+    gap: 12px;
+  }
+  .vkNetworks {
+    gap: 4px;
+  }
+  .vkSocial article {
+    display: block;
+  }
+  .vkSocial img {
+    max-height: 235px;
+    object-fit: contain;
+    object-position: left;
+  }
+  .vkSocial article h3 {
+    margin-top: 24px;
+  }
+  .vkPost {
+    display: block;
+    padding: 4%;
+  }
+  .vkBusiness {
+    gap: 7%;
+    grid-template-columns: 39% 54%;
+  }
+}
+@media (max-width: 760px) {
+  .founder .wrap {
+    width: 90%;
+  }
+  .vkHeader .wrap {
+    height: 62px;
+  }
+  .vkHeader svg {
+    width: 34px;
+  }
+  .vkHeader nav {
+    font-size: 12px;
+    gap: 3vw;
+  }
+  .vkHeader .btn {
+    font-size: 11px;
+    min-height: 34px;
+    padding: 0 10px;
+  }
+  .vkCover,
+  .vkBusiness,
+  .vkContact,
+  .vkSocial {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  .vkCover {
+    padding-block: 26px 40px;
+  }
+  .vkCover > div {
+    display: contents;
+  }
+  .vkCover [lang] {
+    display: none;
+  }
+  .vkCover h1 {
+    display: flex;
+    gap: 0.18em;
+    align-items: baseline;
+    font-size: 12vw;
+    margin: 0;
+    justify-content: center;
+  }
+  .vkCover figure {
+    order: 1;
+  }
+  .vkCover p {
+    order: 2;
+    max-width: none;
+  }
+  .vkActions {
+    order: 3;
+    margin: 0;
+    justify-content: space-between;
+  }
+  .vkCover {
+    gap: 21px;
+  }
+  .founder h2 {
+    font-size: 12vw;
+    margin-bottom: 34px;
+  }
+  .vkSection {
+    padding-block: 54px;
+  }
+  .vkSocial > div {
+    display: flex;
+    justify-content: space-between;
+  }
+  .vkSocial button {
+    font-size: 14px;
+    gap: 6px;
+    width: auto;
+    padding-top: 2px;
+  }
+  .vkSocial button svg {
+    width: 18px;
+  }
+  .founder .vkSocial button[aria-pressed="true"] {
+    padding-left: 0;
+    border-color: currentColor;
+  }
+  .vkSocial article {
+    min-height: 410px;
+  }
+  .vkSocial img {
+    width: auto;
+    max-height: 205px;
+  }
+  .vkFilm article {
+    overflow: hidden;
+    display: block;
+    padding: 30px 0 24px;
+  }
+  .vkFilm b {
+    display: block;
+    font-size: 29vw;
+    text-align: left;
+    margin-bottom: 18px;
+  }
+  .vkYears button {
+    width: 15%;
+  }
+  .vkYears:before,
+  .vkYears i {
+    left: 7.5%;
+    width: 85%;
+  }
+  .vkControls {
+    justify-content: space-between;
+  }
+  .vkBusiness {
+    margin: 0;
+    gap: 54px;
+  }
+  .vkList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vkList small {
+    display: none;
+  }
+  .vkList button,
+  .founder .vkList button[aria-pressed="true"] {
+    font-size: 15px;
+    width: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    letter-spacing: -0.02em;
+  }
+  .founder .vkList button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+  }
+  .vkDetail {
+    padding: 32px 0 0;
+    min-height: 200px;
+  }
+  .vkContact {
+    gap: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .founder * {
+    transition: none !important;
+  }
+}
+
+.vkScroll {
+  --header: 130px;
+  --step: clamp(300px, 53svh, 620px);
+}
+.vkPin {
+  min-height: calc(100svh - var(--header));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(22px, 4svh, 72px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vkScroll:after {
+    content: "";
+    display: block;
+    height: calc(4 * var(--step));
+  }
+  .vkPin {
+    position: sticky;
+    top: min(var(--header), calc(100svh - var(--panel-height, 0px)));
+  }
+}
+.founder .vkPin h2 {
+  margin-bottom: clamp(18px, 4svh, 48px);
+  font-size: min(6.5vw, 10svh);
+}
+.vkPin .vkBusiness {
+  margin-top: 18px;
+}
+.vkDeck {
+  touch-action: pan-y;
+  width: min(90%, 54svh);
+  isolation: isolate;
+}
+.vkCard {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 20px 40px -16px #32180747,
+    0 2px 4px #30170022,
+    inset 0 0 0 1px #83695130;
+}
+.vkCard img {
+  width: 69%;
+  height: 62%;
+  object-fit: contain;
+  position: absolute;
+  pointer-events: none;
+}
+.vkCard:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #fff2, transparent 44%, #0001);
+  box-shadow: inset 0 1px 1px #fff4;
+  border-radius: inherit;
+}
+.vkPin .vkDetail {
+  min-height: 220px;
+  padding-top: 32px;
+}
+.vkBoard {
+  padding-bottom: 56px;
+}
+.vkBoard details {
+  margin-top: 0;
+}
+@media (max-height: 810px) {
+  .vkPin .vkList button {
+    padding-block: 10px;
+  }
+  .vkPin .vkDetail p {
+    margin-block: 10px;
+    font-size: 16px;
+  }
+  .vkPin .vkDetail {
+    min-height: 184px;
+    padding-top: 24px;
+  }
+  .vkFilm article {
+    padding-block: 24px;
+  }
+  .vkFilm b {
+    font-size: min(17vw, 26svh);
+  }
+}
+@media (max-width: 760px) {
+  .vkScroll {
+    --header: 110px;
+  }
+  .founder .vkPin h2 {
+    font-size: min(12vw, 7svh);
+    margin-bottom: 20px;
+  }
+  .vkPin .vkBusiness {
+    margin: 0;
+    gap: 40px;
+  }
+  .vkPin .vkDeck {
+    width: min(88%, 43svh);
+  }
+  .vkPin .vkList button,
+  .founder .vkPin .vkList button[aria-pressed="true"] {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  .vkPin .vkDetail {
+    min-height: 185px;
+    padding-top: 24px;
+  }
+  .vkPin .vkDetail p {
+    margin-block: 10px;
+    font-size: 15px;
+  }
+  .vkFilm b {
+    font-size: min(27vw, 15svh);
+  }
+}
+@media (max-height: 570px) {
+  .vkPin {
+    padding-block: 12px;
+  }
+  .vkPin .vkList button {
+    font-size: 18px;
+    padding-block: 5px;
+  }
+  .vkFilm article {
+    padding-block: 14px;
+  }
+  .vkPin .vkBusiness {
+    margin-top: 0;
+  }
+}
+.vkList button[aria-pressed="false"]:hover {
+  color: var(--muted);
+  transform: translateX(3px);
+}

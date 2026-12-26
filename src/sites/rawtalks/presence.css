@@ -1,0 +1,366 @@
+.rawAbout {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.rawAbout p {
+  font-size: clamp(16px, 1.22vw, 19px);
+  line-height: 1.65;
+  max-width: 55ch;
+}
+.rawAbout p:last-child {
+  color: #f1ece4;
+  margin-bottom: 0;
+}
+.raw .rawAbout h2 {
+  margin-bottom: 24px;
+  max-width: 13ch;
+  line-height: 1.04;
+}
+.rawAbout h2 span {
+  display: block;
+}
+.guestFan {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  aspect-ratio: 1.55;
+  background: radial-gradient(ellipse, #a5091d66, transparent 68%);
+}
+.guestFan img {
+  grid-area: 1/1;
+  width: 36%;
+  aspect-ratio: 0.86;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid #222124;
+  box-shadow: 0 12px 30px #0009;
+}
+.guestFan img:nth-child(2) {
+  z-index: 2;
+}
+.guestFan img:nth-child(3) {
+  z-index: 1;
+}
+.raw .brandWall {
+  grid-template-columns: repeat(5, 1fr);
+}
+.presence {
+  height: 350svh;
+  position: relative;
+  margin-top: 64px;
+}
+.stagePin {
+  position: sticky;
+  top: 48px;
+  height: calc(100svh - 48px);
+  overflow: hidden;
+  background: #070709;
+}
+.platformScene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding-bottom: 7svh;
+  background: #070709;
+}
+.platformScene[inert] {
+  pointer-events: none;
+}
+.sceneBackdrop {
+  position: absolute;
+  inset: -16%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(48px) saturate(1.5);
+  opacity: 0.16;
+  z-index: -2;
+}
+.platformScene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse at 81% 52%,
+      color-mix(in srgb, var(--channel) 47%, transparent),
+      transparent 61%
+    ),
+    linear-gradient(90deg, #070709f5, transparent 88%),
+    linear-gradient(transparent 64%, #070709);
+}
+.sceneInner {
+  display: grid;
+  grid-template-columns: 36% 59%;
+  gap: 5%;
+  align-items: center;
+}
+.sceneCopy .kicker {
+  font: 500 12px var(--font-jetbrains-mono);
+  letter-spacing: 0.15em;
+}
+.sceneCopy .kicker:before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--channel);
+}
+.raw .sceneCopy h2 {
+  font-size: clamp(38px, 4.95vw, 74px);
+  margin: 22px 0;
+  line-height: 0.98;
+}
+.sceneCopy p {
+  font-size: clamp(16px, 1.32vw, 21px);
+  max-width: 34ch;
+  color: #ddd;
+  margin: 18px 0 28px;
+}
+.raw .sceneCopy .btn {
+  background: var(--channel);
+  color: #09090b;
+  border-radius: 50px;
+  transition: transform 0.35s;
+}
+.raw .youtube .sceneCopy .btn {
+  background: #df1426;
+  color: white;
+}
+.sceneCopy .btn:hover {
+  transform: translateY(-3px);
+}
+.screenPreview {
+  display: block;
+  border: 1px solid #ffffff40;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 40px 95px #0009;
+  aspect-ratio: 1.57;
+  background: #121214;
+}
+.screenPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.screenPreview picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.youtube .screenPreview img {
+  width: 121.5%;
+  max-width: none;
+  height: auto;
+  transform: translate(-17.6%, -6.55%);
+}
+.spotify .screenPreview img {
+  width: 138%;
+  max-width: none;
+  height: auto;
+  transform: translate(-24.25%, -7.55%);
+}
+.screenPreview:hover {
+  opacity: 1;
+  border-color: var(--channel);
+}
+.sceneNav {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+  white-space: nowrap;
+}
+.sceneNav button {
+  position: relative;
+  padding: 15px 0;
+  color: #a6a6af;
+  font-weight: 600;
+  font-size: 14px;
+}
+.sceneNav span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  left: 0;
+}
+.sceneNav [aria-pressed="true"] {
+  color: white;
+}
+.stationary,
+.stationary .stagePin {
+  height: auto;
+  position: relative;
+  top: auto;
+}
+.stationary .platformScene {
+  position: relative;
+  min-height: min(720px, 95svh);
+  overflow: hidden;
+  padding: 55px 0;
+}
+.rawFoot {
+  background: #101012;
+}
+.rawFoot .linkRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  padding: 0 0 30px;
+}
+.rawFoot .policyLinks {
+  color: #aaaab2;
+  border-top: 1px solid #ffffff1f;
+  padding: 22px 0 30px;
+  font-size: 13px;
+}
+.rawFoot a:hover {
+  color: var(--raw-highlight);
+}
+@media (max-width: 1000px) {
+  .rawAbout {
+    grid-template-columns: 0.9fr 1fr;
+    gap: 5%;
+  }
+  .raw .sceneCopy h2 {
+    font-size: 4.8vw;
+  }
+  .sceneInner {
+    grid-template-columns: 38% 58%;
+    gap: 4%;
+  }
+}
+@media (max-width: 740px) {
+  .rawAbout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .raw .rawAbout h2 {
+    max-width: none;
+    font-size: 8vw;
+  }
+  .rawAbout h2 span {
+    display: inline;
+  }
+  .guestFan {
+    width: 95%;
+    margin: auto;
+  }
+  .raw .brandWall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brandWall > div {
+    aspect-ratio: 2.3;
+  }
+  .rawFoot .linkRow {
+    font-size: 12px;
+    gap: 12px 15px;
+  }
+  .rawFoot .policyLinks {
+    flex-direction: column;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .sceneInner {
+    grid-template-columns: 1fr;
+    gap: 3svh;
+    text-align: center;
+  }
+  .sceneCopy .kicker,
+  .sceneCopy .btn {
+    margin: auto;
+    justify-content: center;
+  }
+  .raw .sceneCopy h2 {
+    font-size: min(9.15vw, 6svh);
+    margin: 2svh auto;
+  }
+  .sceneCopy p {
+    font-size: 14px;
+    margin: 0 auto 2.2svh;
+  }
+  .screenPreview {
+    grid-row: 1;
+    width: min(84vw, 43svh);
+    height: 37svh;
+    aspect-ratio: auto;
+    margin: auto;
+    border-radius: 15px;
+  }
+  .youtube .screenPreview img,
+  .apple .screenPreview img {
+    width: 100%;
+    height: auto;
+    transform: translateY(-9%);
+  }
+  .apple .screenPreview img {
+    transform: translateY(-6%);
+  }
+  .spotify .screenPreview {
+    width: 90vw;
+    height: 32svh;
+  }
+  .spotify .screenPreview img {
+    width: 139%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% top;
+    transform: translateX(-26%);
+  }
+  .platformScene:before {
+    background:
+      radial-gradient(
+        ellipse at 50% 30%,
+        color-mix(in srgb, var(--channel) 53%, transparent),
+        transparent 65%
+      ),
+      linear-gradient(transparent, #070709 90%);
+  }
+  .sceneNav {
+    bottom: 3%;
+    gap: 22px;
+  }
+  .sceneNav button {
+    font-size: 12px;
+  }
+  .raw .sceneCopy .btn {
+    min-height: 42px;
+  }
+}
+@media (max-height: 610px) {
+  .sceneCopy p {
+    display: none;
+  }
+  .sceneNav {
+    bottom: 2%;
+  }
+  .sceneNav button {
+    font-size: 11px;
+    padding: 8px 0;
+  }
+  .sceneCopy .kicker {
+    font-size: 10px;
+  }
+  .raw .sceneCopy h2 {
+    margin: 12px auto;
+  }
+  .raw .sceneCopy .btn {
+    min-height: 36px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .screenPreview {
+    max-height: 58svh;
+  }
+}

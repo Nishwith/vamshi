@@ -1,0 +1,274 @@
+.switch {
+  --surface: #0d0d10;
+  --quiet: #a4a4ae;
+  --text: #fafafa;
+  --marker: var(--raw-highlight);
+  height: 48px;
+  background: var(--surface);
+  color: var(--quiet);
+  border-bottom: 1px solid #86868e33;
+  transition:
+    background 0.32s,
+    color 0.32s;
+}
+.switch[data-site="vamshi"],
+.switch[data-site="swio"] {
+  --surface: #fff;
+  --quiet: #595656;
+  --text: #141313;
+  --marker: #e31926;
+}
+.switch[data-site="swio"] {
+  --surface: #fff;
+  --marker: #059669;
+}
+.switch[data-site="rawnanimous"] {
+  --surface: #09080b;
+  --marker: #bf91ff;
+}
+.switchInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+  font-size: 12px;
+  font-weight: 500;
+}
+.collection,
+.switch nav,
+.switchInner button {
+  display: flex;
+  align-items: center;
+}
+.collection {
+  gap: 12px;
+}
+.collection strong {
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: -0.085em;
+  font-weight: 850;
+}
+.collection span {
+  border-left: 1px solid #8885;
+  line-height: 1.15;
+  padding-left: 12px;
+}
+.switch nav {
+  height: 100%;
+  gap: clamp(20px, 2.5vw, 44px);
+}
+.switch nav a {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-items: center;
+  white-space: nowrap;
+}
+.switch nav .active,
+.switch nav a:hover,
+.switchInner button:hover {
+  color: var(--text);
+  opacity: 1;
+}
+.switch nav b {
+  display: none;
+  font-weight: 550;
+}
+.switch nav i {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--marker);
+  border-radius: 2px;
+}
+.switchInner button {
+  justify-self: end;
+  gap: 7px;
+  height: 100%;
+}
+@media (max-width: 1000px) {
+  .collection span,
+  .switchInner button span {
+    display: none;
+  }
+  .switchInner button {
+    width: 35px;
+    justify-content: end;
+  }
+}
+@media (max-width: 740px) {
+  .switch nav b {
+    display: block;
+  }
+  .switch nav span,
+  .collection {
+    display: none;
+  }
+  .switchInner {
+    grid-template-columns: 1fr auto;
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  .switch nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .switchInner button {
+    width: 42px;
+  }
+}
+html:has(.rawOpening[open]) {
+  overflow: hidden;
+}
+dialog.rawOpening {
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+dialog.rawOpening::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.openingScene {
+  background:
+    radial-gradient(
+      ellipse at 50% 108%,
+      #590611 0%,
+      #27090e 26%,
+      transparent 61%
+    ),
+    #08080a;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  animation: openCurtain 0.36s cubic-bezier(0.65, 0, 0.2, 1) 2.44s forwards;
+}
+.openingScene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff04 0 1px,
+    transparent 1px 8.333vw
+  );
+  mask-image: linear-gradient(transparent, #000 55%, transparent);
+}
+.openingCopy {
+  text-align: center;
+  width: 100%;
+  padding: 0 5%;
+}
+.studioTag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font: 600 12px var(--font-jetbrains-mono);
+  margin-bottom: clamp(24px, 6svh, 72px);
+}
+
+.openingCopy blockquote {
+  font: 550 clamp(22px, min(4.35vw, 7.4svh), 80px)/1.14 var(--font-inter);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.openingCopy blockquote > * {
+  display: block;
+}
+.writtenWord {
+  display: inline-block;
+  animation: writeWord linear both;
+}
+@keyframes writeWord {
+  from {
+    clip-path: inset(-25% 105% -25% -5%);
+  }
+  to {
+    clip-path: inset(-25% -15% -25% -5%);
+  }
+}
+.openingCopy em {
+  font: 500 1.44em/1.14 Caveat;
+  color: var(--raw-highlight);
+  letter-spacing: -0.045em;
+
+  margin-top: 0.06em;
+}
+.openingScene button {
+  position: absolute;
+  right: max(5%, 20px);
+  bottom: max(5%, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ffffff36;
+  border-radius: 40px;
+  padding: 11px 18px;
+  color: #eee;
+  font-size: 13px;
+}
+.openingScene button:hover {
+  background: #fff1;
+  opacity: 1;
+}
+.openingScene button:focus:not(:focus-visible) {
+  outline: none;
+}
+@keyframes openCurtain {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-4%);
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .openingCopy blockquote {
+    font-size: 7.35vw;
+    line-height: 1.19;
+  }
+  .openingCopy blockquote > span {
+    display: inline;
+  }
+  .openingCopy em {
+    font-size: 1.32em;
+    margin-top: 0.25em;
+  }
+  .studioTag {
+    font-size: 10px;
+  }
+}
+@media (max-height: 470px) {
+  .openingCopy blockquote {
+    font-size: min(4vw, 6svh);
+  }
+  .studioTag {
+    margin-bottom: 14px;
+  }
+
+  .openingScene button {
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .openingScene,
+  .writtenWord {
+    animation: none;
+  }
+}
