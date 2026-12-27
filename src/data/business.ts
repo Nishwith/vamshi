@@ -32,44 +32,6 @@ export const metrics = [
   ["155", "+", "Long-Form Episodes"],
   ["4.8", "★", "Rating"],
 ];
-export const proof = [
-  [
-    "72.97M",
-    "YouTube views · 28 days",
-    "Total views over 28 days across Shorts and full episodes.",
-  ],
-  [
-    "63.08M",
-    "Shorts discovery",
-    "Shorts accounted for 86.4% of views in the same period.",
-  ],
-  [
-    "9.89M",
-    "Long-form deep watch time",
-    "Full episodes attracted 9.89 million views in 28 days.",
-  ],
-  [
-    "115+",
-    "Monthly video output",
-    "Monthly releases include podcast episodes and short clips.",
-  ],
-  [
-    "4.6M+",
-    "Cross-platform audience",
-    "Combined YouTube subscribers and Instagram followers.",
-  ],
-  [
-    "12+",
-    "Past brand partners",
-    "Brands that have partnered with the team across past campaigns.",
-  ],
-];
-export const capabilities = [
-  "Flagship podcast & documentary production",
-  "Short-form distribution for Reels & Shorts",
-  "Integrated brand partnerships & sponsorships",
-  "Startup & brand consultancy",
-];
 export const services: [string, string, number[]][] = [
   [
     "Business Registration",

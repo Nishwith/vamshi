@@ -1,485 +1,1102 @@
-/* Swio */
 .swio {
-  --accent: #047857;
-  --muted: #475569;
-  --menu: white;
-  background: #fff;
-  color: #0b132b;
+  --accent: #c50013;
+  --muted: #565255;
+  --line: #1d08081c;
+  background: white;
+  color: #191619;
+  font-family: "Onest Variable", sans-serif;
+  letter-spacing: -0.025em;
 }
-.swio h1,
-.swio h2,
-.swio h3,
-.swio b,
-.swio .router {
-  font-family: var(--font-bricolage-grotesque);
+.swio .wrap {
+  width: min(87%, 1380px);
 }
-.swhero {
+.swio a:hover,
+.swio button:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+.swio .btn {
+  border-radius: 40px;
+  transition:
+    transform 0.35s,
+    background 0.35s;
+  letter-spacing: -0.01em;
+  padding: 0 26px;
+}
+.swio .btn:hover {
+  transform: translateY(-3px);
+  color: white;
+  background: #95000c;
+}
+.swSky {
   background:
-    linear-gradient(#0b132b07 1px, transparent 1px),
-    linear-gradient(90deg, #0b132b07 1px, transparent 1px), #f4f6f9;
-  background-size: 64px 64px;
+    radial-gradient(ellipse 42% 67% at 81% 59%, #ffdad5, transparent),
+    linear-gradient(112deg, #fcfaf7 38%, #f9f2ef);
 }
-.swhero .wrap {
-  position: relative;
-  padding: 7vw 0 4vw;
-}
-.swhero h1 {
-  font-size: min(7vw, 110px);
-  line-height: 0.98;
-  letter-spacing: -0.052em;
-  font-weight: 730;
-  margin: 28px 0;
-}
-.swhero em {
-  font-style: normal;
-  color: #059669;
-}
-.swhero p {
-  font-size: clamp(18px, 2vw, 32px);
-  letter-spacing: -0.04em;
-}
-.stepsArt {
-  position: absolute;
-  display: flex;
-  align-items: flex-end;
-  width: 33%;
-  height: 57%;
-  top: 11%;
-  right: 2%;
-  transform: skewY(-13deg);
-}
-.stepsArt i {
-  width: 20%;
-  background: linear-gradient(120deg, #42ddae, #059669);
-  box-shadow: inset -10px 0 20px #00514233;
-  transform: skewY(13deg);
-  position: relative;
-}
-.stepsArt i:before {
-  content: "";
-  position: absolute;
-  background: #92f6d4;
-  bottom: 100%;
-  width: 100%;
-  height: 24px;
-  transform: skewX(-44deg);
-  transform-origin: bottom;
-}
-.stepsArt i:after {
-  content: "";
-  position: absolute;
-  background: #04674e;
-  left: 100%;
-  width: 24px;
-  height: 100%;
-  transform: skewY(-46deg);
-  transform-origin: left;
-}
-.router,
-.serviceHead {
+.swNav,
+.swNav nav,
+.swActions,
+.swActions a,
+.swLabel,
+.swLogos,
+.swBase {
   display: flex;
   align-items: center;
+}
+.swNav {
   justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.router {
-  margin-top: 6vw;
-  background: white;
-  box-shadow: 0 10px 35px #273e4b12;
-  padding: 24px 3%;
-  border-radius: 14px;
-}
-.router .tabs {
-  margin: 0;
-  gap: 8px;
-}
-.router .tabs button,
-.router .tabs span {
-  border-radius: 7px;
-}
-.swio small,
-.serviceHead button,
-.swio footer a {
-  color: #047857;
-  font-weight: 650;
-}
-.serviceHead h2 {
-  margin: 0;
-}
-.services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 36px;
-}
-.services button {
+  border-bottom: 1px solid var(--line);
+  height: 90px;
   position: relative;
-  text-align: left;
-  border-radius: 16px;
-  background: #f4f6f9;
-  flex: 1 1 28%;
-  padding: 36px;
-  transition: box-shadow 0.4s;
+  z-index: 3;
 }
-.services button:first-child {
-  flex-basis: 52%;
-  color: white;
-  background: radial-gradient(ellipse at top right, #137865, #0b132b 70%);
-  --muted: #ddf8ee;
+.swNav img {
+  width: 148px;
+  height: auto;
 }
-.services button:first-child small {
-  color: #95efd7;
+.swNav nav {
+  gap: clamp(20px, 3.4vw, 58px);
+  font-size: 15px;
+  font-weight: 520;
 }
-.services h3 {
-  font-size: clamp(24px, 2.5vw, 38px);
-  margin-top: 60px;
+.swNav .btn {
+  background: #191619;
+  min-height: 44px;
 }
-.services small {
-  position: absolute;
-  right: 24px;
-  top: 34px;
+.swNav button {
+  display: none;
 }
-.services button:hover {
-  opacity: 1;
-  box-shadow: inset 0 0 0 2px #059669;
-}
-.wall {
+.swHero {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
-  border-top: 1px solid #cbd5e1;
-  border-left: 1px solid #cbd5e1;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding: clamp(58px, 6vw, 100px) 0;
 }
-.wall button {
-  padding: 36px 24px;
-  text-align: left;
+.swIntro {
   position: relative;
-  border-right: 1px solid #cbd5e1;
-  border-bottom: 1px solid #cbd5e1;
+  z-index: 1;
 }
-.wall b {
-  font-size: 24px;
-  letter-spacing: -0.04em;
+.swLabel,
+.swLogos h2,
+.swio small {
+  font:
+    600 11px/1.4 "Onest Variable",
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.swLabel {
+  gap: 12px;
+}
+.swLabel:before {
+  content: "";
+  width: 27px;
+  height: 2px;
+  background: var(--accent);
+}
+.swio h1 {
+  font-size: min(8.05vw, 128px);
+  font-weight: 570;
+  line-height: 0.99;
+  letter-spacing: -0.083em;
+  margin: 30px 0 24px -0.045em;
+}
+.swio em {
+  font:
+    italic 1.09em/0.87 "Instrument Serif",
+    serif;
+  color: var(--accent);
+  letter-spacing: -0.045em;
+}
+.swio h1 > span {
+  overflow: clip;
   display: block;
-  padding-right: 20px;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  white-space: nowrap;
 }
-.wall span {
-  font-size: 13px;
-  color: #475569;
+.swio h1 span span {
+  display: block;
 }
-.wall svg {
+.swio p {
+  font-size: clamp(16px, 1.3vw, 21px);
+  max-width: 46ch;
+  line-height: 1.55;
+  letter-spacing: -0.016em;
+}
+.swIntro p {
+  margin: 32px 0;
+  max-width: 44ch;
+}
+.swActions {
+  gap: 28px;
+  font-weight: 570;
+  font-size: 14px;
+}
+.swActions a {
+  gap: 6px;
+}
+.swActions svg {
+  transition: translate 0.35s;
+}
+.swActions a:hover svg {
+  translate: 0 4px;
+}
+.swArt {
+  position: relative;
+  perspective: 1000px;
+  width: 108%;
+  margin: -9% -4%;
+  isolation: isolate;
+}
+.swArt:after {
+  content: "";
   position: absolute;
-  right: 16px;
-  top: 36px;
+  inset: 93% 17% -1% 14%;
+  background: radial-gradient(closest-side, #78121a44, transparent);
+  filter: blur(6px);
+  z-index: -1;
 }
-.wall button:hover {
-  background: #d9fff0;
-  color: #04674e;
+.swio #Clients {
+  border-block: 1px solid var(--line);
 }
-.track {
+.swLogos {
+  gap: 5%;
+  padding: 38px 0;
+}
+.swLogos h2 {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.swTape {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+}
+.swTape > div,
+.swio .wall {
   display: flex;
-  border-top: 3px solid #e2e8f0;
-  position: relative;
+  width: max-content;
+  align-items: center;
 }
-.track div {
-  position: absolute;
-  height: 3px;
-  background: #059669;
-  top: -3px;
+.swTape > div {
+  animation: swScroll 38s linear infinite;
 }
-.track button {
-  width: 25%;
-  text-align: left;
-  padding: 20px 0;
-  font-weight: 600;
-  color: #64748b;
+.swTape:is(:hover, :focus) > div {
+  animation-play-state: paused;
 }
-.track b {
-  display: block;
-  font-size: clamp(12px, 2vw, 29px);
+.swio .wall img {
+  width: clamp(94px, 8.3vw, 132px);
+  height: 56px;
+  object-fit: contain;
+  margin-inline: clamp(20px, 2.6vw, 46px);
+  filter: grayscale(1);
+  transition:
+    filter 0.4s,
+    scale 0.4s;
 }
-.track [aria-pressed="true"] {
-  color: #047857;
+.swio .wall img:hover {
+  filter: none;
+  scale: 1.05;
 }
-.swio footer,
-.swio .drawer {
-  background: #f4f6f9;
-  color: #0b132b;
-}
-@media (max-width: 1050px) {
-  .latest {
-    right: 9%;
-    gap: 9px;
-    padding: 10px;
+@keyframes swScroll {
+  to {
+    transform: translateX(-50%);
   }
-  .latest img {
-    width: 76px;
+}
+.swBlock {
+  padding-block: clamp(78px, 9vw, 148px);
+}
+.swio h2:not(.swLogos h2) {
+  font-size: clamp(48px, 5.65vw, 90px);
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+  font-weight: 530;
+  margin: 28px 0;
+}
+.swContact {
+  display: grid;
+  grid-template-columns: 40% 53%;
+  justify-content: space-between;
+}
+.swio .router {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 360px;
+}
+.swio .router button {
+  border: 1px solid var(--line);
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.swio .router [aria-pressed="true"] {
+  background: #1a1718;
+  color: white;
+}
+.swio #Process {
+  background: #ae0012;
+  color: white;
+  --accent: white;
+  --muted: #ffe3e1;
+}
+.swFound {
+  display: grid;
+  grid-template-columns: 38% 1fr 1fr;
+  gap: 3%;
+}
+.swFound > div {
+  padding-right: 10%;
+}
+.swFound figure div {
+  overflow: hidden;
+  background: #f6f4f2;
+  border-radius: 5px;
+}
+.swFound img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center top;
+  transition: scale 0.9s;
+}
+.swFound figure:hover img {
+  scale: 1.04;
+}
+.swFound figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 20px;
+}
+.swFound h3 {
+  color: #191619;
+  font-weight: 560;
+  margin-bottom: 4px;
+}
+.swio footer {
+  background: #f8f5f1;
+}
+.swio address {
+  font-style: normal;
+  display: grid;
+  gap: 7px;
+  font-size: 18px;
+}
+.swContact h3 {
+  margin-bottom: 25px;
+}
+.swContact :is(input, textarea) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #28212866;
+  border-radius: 0;
+  padding: 7px 0;
+}
+.swContact textarea {
+  height: 90px;
+}
+.swContact .btn svg {
+  display: none;
+}
+.swBase {
+  justify-content: space-between;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .swNav img {
+    width: 122px;
   }
-  .latest b {
+  .swNav nav {
+    gap: 16px;
     font-size: 14px;
   }
-  .services button {
-    flex-basis: 42%;
+  .swActions {
+    gap: 12px;
+    font-size: 13px;
   }
-  .stepsArt {
-    height: 45%;
+  .swio .btn {
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .swFound {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 4%;
+  }
+  .swFound > div {
+    grid-column: 1/-1;
+  }
+  .swContact {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .swio .router {
+    max-width: none;
   }
 }
 @media (max-width: 740px) {
-  .raw .logo {
-    font-size: 15px;
-    gap: 4px;
-  }
-  .raw .logo em {
-    bottom: -6px;
-  }
-  .studio .wrap {
-    padding-top: min(72vw, 390px);
-  }
-  .latest {
-    bottom: 14%;
-    right: 5%;
-    width: 90%;
-    justify-content: space-between;
-    background: #101013db;
-  }
-  .latest b {
-    font-size: 13px;
-  }
-  .latest small,
-  .latest time {
-    font-size: 10px;
-  }
-  .latest img {
-    width: 21%;
-  }
-  .raw .intro {
-    padding: 20px 0 35px;
-  }
-  .raw h1 {
-    font-size: 13.8vw;
-    margin: 22px 0 15px;
-  }
-  .raw .intro p {
-    font-size: 19px;
-    max-width: 380px;
-  }
-  .strip strong {
-    font-size: 20px;
-  }
-  .tabs button {
-    padding: 8px 11px;
-    font-size: 12px;
-  }
-  .tabs {
-    gap: 7px;
-  }
-  .pages span {
-    width: 100%;
-    text-align: center;
-  }
-  .pages {
+  .swNav {
+    height: 72px;
     gap: 14px;
   }
-  .showcase {
+  .swNav button {
+    display: block;
+  }
+  .swNav nav {
+    position: absolute;
+    inset: 100% -8% auto;
+    display: none;
+    background: #fcfaf7;
+    padding: 22px 7%;
+    box-shadow: 0 20px 20px #2000000a;
+  }
+  .swNav nav[data-open="true"] {
+    display: grid;
+    gap: 0;
+  }
+  .swNav nav a {
+    padding: 13px;
+    font-size: 19px;
+  }
+  .swNav .btn {
+    margin-left: auto;
+    min-height: 38px;
+  }
+  .swNav img {
+    width: 105px;
+  }
+  .swSky {
+    background:
+      radial-gradient(ellipse 65% 31% at 55% 77%, #ffdad5, transparent), #fcfaf7;
+  }
+  .swHero {
     grid-template-columns: 1fr;
+    padding: 46px 0 30px;
   }
-  .show:first-child {
-    grid-row: auto;
+  .swio h1 {
+    font-size: 14.8vw;
+    margin: 22px 0;
   }
-  .show:first-child img {
-    height: auto;
+  .swIntro p {
+    margin: 22px 0;
   }
-  .voices,
-  .thesis {
-    flex-direction: column;
-    gap: 24px;
+  .swArt {
+    width: min(90%, 380px);
+    margin: 14px auto 0;
   }
-  .platforms {
-    font-size: 12px;
+  .swLogos {
+    padding: 24px 0;
+    display: block;
   }
-  .raw .libraryHead h2 {
-    font-size: 32px;
+  .swLogos h2 {
+    text-align: center;
+    margin-bottom: 16px;
   }
-  .agency .siteNav .btn {
-    font-size: 11px;
-    min-height: 34px;
-    padding: 0 9px;
+  .swio .wall img {
+    height: 45px;
   }
-  .agency .siteNav b {
-    font-size: 14px;
-  }
-  .agency h2 {
-    font-size: 30px;
-  }
-  .cinema {
-    padding: 48px 0 18px;
-  }
-  .cinema h1 {
-    font-size: 9vw;
-  }
-  .cinema p {
-    margin-top: 22px;
-  }
-  .wave {
-    right: -19%;
-    width: 115%;
-    height: 75%;
-  }
-  .reel {
-    aspect-ratio: 1.3;
-  }
-  .reel span {
+  .swLabel,
+  .swLogos h2 {
     font-size: 10px;
   }
-  .reel b {
-    font-size: 13px;
-    padding: 12px 20px;
-    align-items: center;
+  .swio .router button {
+    padding: 10px 13px;
   }
-  .proof {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .proof button {
-    padding: 18px 12px;
-    font-size: 13px;
-  }
-  .ip {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .ip span {
-    order: 4;
-    width: 100%;
-    opacity: 1;
-    font-size: 13px;
-  }
-  .ip img {
-    display: none;
-  }
-  .swhero .wrap {
-    padding: 46px 0 28px;
-  }
-  .swhero h1 {
-    font-size: 12vw;
-  }
-  .stepsArt {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 60%;
-    height: 128px;
-    margin: 32px auto 48px;
-  }
-  .router {
-    padding: 18px 12px;
-    gap: 15px;
-  }
-  .router h3 {
+  .swFound h3 {
     font-size: 18px;
   }
-  .router .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-  }
-  .router .tabs button {
-    font-size: 11px;
-    padding: 10px 3px;
-  }
-  .services button {
-    flex-basis: 100%;
-    padding: 24px;
-  }
-  .track button {
+  .swFound figcaption {
     font-size: 13px;
   }
-  .track b {
-    font-size: clamp(10px, 3vw, 15px);
+  .swActions {
+    flex-wrap: wrap;
+    gap: 16px;
   }
-  .swio .siteNav .btn {
-    font-size: 11px;
+  .swActions .btn {
+    min-height: 46px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has(.swio) {
     scroll-behavior: auto;
   }
-  * {
-    transition: none !important;
+  .swio * {
     animation: none !important;
+    transition: none !important;
   }
-  .rail {
-    overflow-x: auto;
+  .swTape {
+    overflow: auto;
+    mask: none;
   }
-  .rail > div + div {
+  .swio .wall[aria-hidden="true"] {
     display: none;
   }
 }
-
+.swio {
+  overflow-anchor: none;
+}
+.swLogos button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.swLogos {
+  gap: 3%;
+}
+.swio .wall img {
+  height: 68px;
+}
+.swio .wall img:is([src*="yoda"], [src*="shushu"], [src*="ambica"]) {
+  scale: 1.23;
+}
 @media (max-width: 740px) {
-  .portrait > img {
-    object-position: 50% 30%;
+  .swLogos {
+    position: relative;
   }
-  .raw .logo em {
-    bottom: -3px;
+  .swLogos button {
+    position: absolute;
+    top: 10px;
+    right: 0;
   }
-  .raw h1 {
-    font-size: 13.4vw;
+  .swio .wall img {
+    height: 52px;
   }
-  .agency .siteNav b {
+  .swActions {
+    gap: 12px;
+  }
+  .swActions .btn {
+    padding: 0 14px;
+  }
+}
+
+.swArt {
+  aspect-ratio: 9/8;
+  touch-action: pan-y pinch-zoom;
+  background: center/contain no-repeat url(/swio/spiral.webp);
+}
+.swArt:has(canvas[style*="opacity: 1"]) {
+  background-image: none;
+}
+.swArt canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.swArt:after {
+  inset: 91% 24% -1%;
+}
+.swNav nav {
+  gap: clamp(16px, 2.4vw, 44px);
+}
+.swNav a:not(.btn) {
+  position: relative;
+}
+.swNav nav a:after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  height: 1px;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.35s;
+}
+.swNav nav a:hover:after {
+  scale: 1;
+}
+.swHero {
+  padding-block: clamp(50px, 4.2vw, 85px);
+  grid-template-columns: 46% 54%;
+}
+.swHero h1 {
+  font-size: min(7.35vw, 113px);
+  line-height: 0.94;
+}
+.swHero h1 > span:last-child {
+  padding-top: 0.1em;
+  margin-top: -0.09em;
+}
+.swIntro p {
+  max-width: 42ch;
+}
+.swio #Services {
+  border-top: 1px solid var(--line);
+}
+.swStory {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 0 5%;
+}
+.swStory p:first-child {
+  font-size: clamp(22px, 2vw, 34px);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  color: inherit;
+  margin-top: 0;
+}
+.swStory a {
+  display: inline-block;
+  border-bottom: 1px solid var(--accent);
+  font-weight: 550;
+  margin-top: 8px;
+}
+.swWords {
+  position: relative;
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  font-size: min(8.55vw, 135px);
+  letter-spacing: -0.08em;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 7vw;
+}
+.swWords span:last-of-type {
+  color: var(--accent);
+  font:
+    italic 1.11em/1.22 "Instrument Serif",
+    serif;
+  margin-right: 4%;
+}
+.swWords svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #ce0014;
+  fill: none;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.swWhy {
+  background: #f7f3f0;
+}
+.swFound figure:nth-of-type(2) {
+  margin-top: 18%;
+}
+.swFound figure div {
+  border-radius: 50% 50% 4px 4px / 40% 40% 4px 4px;
+}
+.swContact form {
+  display: grid;
+  gap: 26px;
+}
+.swFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.swBase span {
+  color: var(--muted);
+}
+@media (max-width: 1050px) {
+  .swNav nav {
+    gap: 12px;
     font-size: 13px;
   }
-
-  .raw .intro p {
-    max-width: 330px;
-  }
-  .latest {
-    bottom: 10%;
+  .swNav img {
+    width: 110px;
   }
 }
-@media (min-width: 741px) and (max-width: 900px) {
-  .libraryHead h2 {
-    font-size: 29px;
+@media (max-width: 900px) {
+  .swHero {
+    grid-template-columns: 52% 48%;
   }
-  .raw .search {
-    width: 44%;
+  .swHero h1 {
+    font-size: 9vw;
   }
-  .raw .latest {
-    right: 8%;
-    font-size: 11px;
-    gap: 7px;
+}
+@media (max-width: 740px) {
+  .swNav nav a {
+    font-size: 18px;
   }
-  .raw .latest img {
-    width: 55px;
+  .swHero {
+    grid-template-columns: 1fr;
+    padding: 36px 0 21px;
   }
-  .raw .latest b {
+  .swHero h1 {
+    font-size: min(14vw, 74px);
+    line-height: 1;
+  }
+  .swHero h1 > span {
+    display: inline;
+    white-space: normal;
+  }
+  .swHero h1 span span {
+    display: inline-block;
+    padding-right: 0.1em;
+  }
+  .swHero h1 > span:last-child {
+    display: block;
+  }
+  .swHero h1 > span:last-child span {
+    padding-right: 0.18em;
+  }
+  .swHero .swIntro p {
+    margin: 18px 0 22px;
+  }
+  .swArt {
+    width: min(100%, 420px);
+    margin: 12px auto 0;
+  }
+  .swStory {
+    grid-template-columns: 1fr;
+  }
+  .swStory p:first-child {
+    font-size: 21px;
+  }
+  .swWords {
+    margin-top: 44px;
+  }
+  .swBase {
+    flex-wrap: wrap;
+    gap: 16px;
     font-size: 12px;
   }
-  .raw .latest small,
-  .raw .latest time {
-    font-size: 10px;
+  .swBase span {
+    order: 3;
+    flex-basis: 100%;
   }
-  .raw .intro .btn {
-    padding-inline: 11px;
+  .swFields {
+    gap: 24px 12px;
   }
-}
-.agency .reel {
-  background-position: 50% 28%;
-}
-.agency .reel span {
-  animation: floatBadge 4s ease-in-out infinite alternate;
-}
-.agency .reel span:last-child {
-  animation-delay: -3s;
-}
-@keyframes floatBadge {
-  to {
-    transform: translateY(8px);
+  .swContact label {
+    font-size: 13px;
+  }
+  .swFound figure:nth-of-type(2) {
+    margin-top: 10%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .agency .reel span {
-    animation: none;
+/* The extra scroll distance lives below each sticky view. */
+.swScene {
+  position: relative;
+  scroll-margin-top: -56px;
+}
+.swPin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+}
+.swPin > .wrap {
+  min-width: 0;
+}
+.swio .swPin h2:not(.swLogos h2) {
+  font-size: clamp(42px, min(5.3vw, 9svh), 85px);
+  margin: 2.8svh 0;
+}
+.swCatalog {
+  display: grid;
+  grid-template-columns: 43% 49%;
+  justify-content: space-between;
+  align-items: center;
+}
+.swCatalog .router {
+  max-width: none;
+  gap: 6px;
+}
+.swio .swCatalog .router button {
+  font-size: 13px;
+  padding: 8px 13px;
+}
+.swCatalog .services {
+  margin-top: 4svh;
+}
+.swCatalog .services button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  color: #716b6b;
+  letter-spacing: -0.04em;
+  font-size: clamp(17px, 1.65vw, 29px);
+  padding: clamp(10px, 2svh, 23px) 0;
+  text-align: left;
+  transition:
+    color 0.4s,
+    padding 0.5s;
+}
+.swCatalog .services [aria-pressed="true"] {
+  color: var(--accent);
+  padding-left: 14px;
+  border-color: currentColor;
+  font-weight: 560;
+}
+.swExhibit {
+  background: #f8f3f1;
+  text-align: center;
+  padding: 3svh 5%;
+  border-radius: 50% 50% 12px 12px / 26% 26% 12px 12px;
+}
+.swExhibit > div {
+  min-height: 170px;
+}
+.swExhibit h3 {
+  font-size: clamp(23px, 2vw, 36px);
+  font-weight: 550;
+  line-height: 1.1;
+}
+.swExhibit p {
+  margin: 12px auto 18px;
+  max-width: 36ch;
+}
+.swDrawing {
+  display: block;
+  margin: auto;
+  height: min(39svh, 34vw);
+  max-width: 100%;
+  fill: none;
+  stroke: #cb0014;
+  stroke-width: 1.1;
+}
+.swDiscuss {
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 550;
+}
+#WhySwio.swScene {
+  background: #f8f3f1;
+  text-align: center;
+}
+.swBenefitHead .swLabel,
+.swStops {
+  justify-content: center;
+}
+.swBenefitHead .swLabel:before {
+  display: none;
+}
+.swFan {
+  height: clamp(280px, 44svh, 450px);
+  width: min(53vw, 740px);
+  margin: 5svh auto 0;
+  position: relative;
+}
+.swFan button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-end;
+  border-radius: 18px;
+  padding: clamp(26px, 3.4vw, 55px);
+  background: #f1d6ce;
+  color: #774240;
+  overflow: hidden;
+  transition:
+    background 0.48s,
+    color 0.48s;
+}
+.swFan button[aria-pressed="true"] {
+  background: linear-gradient(115deg, #9d0011, #e11322);
+  color: white;
+}
+.swFan small {
+  margin-bottom: auto;
+  color: inherit;
+}
+.swFan strong {
+  font-size: clamp(28px, min(3.4vw, 6svh), 54px);
+  line-height: 1;
+  letter-spacing: -0.058em;
+  font-weight: 530;
+  max-width: 15ch;
+}
+.swFan span {
+  font-size: clamp(15px, 1.22vw, 20px);
+  line-height: 1.45;
+  max-width: 41ch;
+  margin-top: 18px;
+}
+.swFan svg {
+  position: absolute;
+  top: -20%;
+  right: -12%;
+  width: 54%;
+  stroke: currentColor;
+  stroke-width: 0.7;
+  fill: none;
+  opacity: 0.26;
+}
+.swStops {
+  display: flex;
+  gap: 5px;
+  margin-top: 5svh;
+}
+.swStops button {
+  padding: 20px 0;
+  width: 28px;
+  transition: width 0.55s;
+}
+.swStops button:before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #ceb9b5;
+}
+.swStops button[aria-pressed="true"] {
+  width: 62px;
+}
+.swStops button[aria-pressed="true"]:before {
+  background: var(--accent);
+}
+.swio #Process {
+  background: #211b1d;
+}
+.swMethod {
+  display: grid;
+  grid-template-columns: 42% 50%;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6svh 0;
+  min-height: 44svh;
+}
+.swMethod small {
+  color: #ff766c;
+}
+.swDial {
+  display: grid;
+  place-items: center;
+  width: min(34vw, 47svh);
+  aspect-ratio: 1;
+}
+.swDial > * {
+  grid-area: 1/1;
+}
+.swDial b {
+  font:
+    italic min(18vw, 25svh)/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.045em;
+}
+.swDial svg {
+  width: 100%;
+  fill: none;
+}
+.swScene .track {
+  display: flex;
+}
+.swScene .track button {
+  flex: 1;
+  color: #cec2c4;
+  border-top: 1px solid #ffffff42;
+  text-align: left;
+  font-size: clamp(16px, 1.6vw, 27px);
+  position: relative;
+  padding: 18px 0;
+  letter-spacing: -0.035em;
+}
+.swScene .track button:before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 3px;
+  background: #ff6458;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.5s;
+}
+.swScene .track button[aria-pressed="true"]:before {
+  scale: 1;
+}
+.swScene .track button[aria-pressed="true"] {
+  color: white;
+}
+.swReading article {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0;
+  border-bottom: 1px solid #8885;
+}
+.swReading small {
+  margin-top: 6px;
+}
+#WhySwio.swReading {
+  background: #f8f3f1;
+}
+@media (min-width: 741px) {
+  .swHero {
+    padding-top: clamp(14px, 2.6svh, 32px);
+    padding-bottom: clamp(30px, 5svh, 65px);
   }
+  .swHero h1 {
+    font-size: min(7.35vw, 12.5svh, 113px);
+    margin-block: 22px;
+  }
+  .swHero .swArt {
+    max-width: 76svh;
+    justify-self: center;
+  }
+  .swIntro p {
+    margin: 24px 0;
+  }
+  .swNav {
+    height: clamp(68px, 10svh, 90px);
+  }
+}
+@media (max-width: 900px) {
+  .swCatalog {
+    grid-template-columns: 45% 51%;
+  }
+  .swCatalog .services button {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .swFan {
+    width: 68vw;
+  }
+}
+@media (max-width: 740px) {
+  .swio .swPin h2:not(.swLogos h2) {
+    font-size: clamp(35px, 10vw, 48px);
+    margin: 1.7svh 0;
+  }
+  .swCatalog {
+    display: block;
+    text-align: center;
+  }
+  .swCatalog .swLabel,
+  .swCatalog .router,
+  .swCatalog .services {
+    justify-content: center;
+  }
+  .swCatalog .swLabel:before {
+    display: none;
+  }
+  .swio .swCatalog .router button {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+  .swCatalog .services {
+    display: flex;
+    gap: 6px;
+    margin: 1.7svh 0;
+  }
+  .swCatalog .services button {
+    width: 42px;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .swCatalog .services button span {
+    display: none;
+  }
+  .swCatalog .services button:not([aria-pressed="true"]) small {
+    color: #685d5d;
+  }
+  .swExhibit {
+    padding: 1svh 4% 2svh;
+    border-radius: 14px;
+  }
+  .swDrawing {
+    height: min(30svh, 56vw);
+  }
+  .swExhibit > div {
+    min-height: 146px;
+  }
+  .swExhibit p {
+    font-size: 15px;
+    margin: 10px auto;
+    line-height: 1.4;
+  }
+  .swFan {
+    width: 80vw;
+    height: clamp(310px, 46svh, 440px);
+  }
+  .swFan svg {
+    width: 70%;
+    right: -20%;
+    top: -10%;
+  }
+  .swFan strong {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .swMethod {
+    grid-template-columns: 1fr;
+    margin: 3svh 0;
+    gap: 3svh;
+    text-align: center;
+  }
+  .swMethod > div:last-child {
+    min-height: 218px;
+  }
+  .swDial {
+    width: min(27svh, 60vw);
+    margin: auto;
+  }
+  .swDial b {
+    font-size: min(15svh, 31vw);
+  }
+  .swMethod p {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-inline: auto;
+  }
+  #Process .swLabel {
+    justify-content: center;
+  }
+  #Process .swLabel:before {
+    display: none;
+  }
+  .swScene .track button {
+    font-size: clamp(12px, 3.35vw, 16px);
+    text-align: center;
+    padding: 14px 0;
+  }
+}
+.swFan button :is(strong, span, small) {
+  transition: opacity 0.3s;
+}
+.swFan button[aria-pressed="false"] :is(strong, span, small) {
+  opacity: 0;
+}
+.swFan button[aria-pressed="false"] svg {
+  right: 21%;
+  top: 0;
+  width: 58%;
+}
+.swFan button[aria-pressed="false"] {
+  background: #efc7bd;
+}
+.swFan button[aria-pressed="false"]:hover {
+  background: #f4b6ab;
+}
+.swDrawing {
+  overflow: visible;
+}
+@media (max-width: 740px) {
+  .swCatalog .router {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 320px;
+    margin: auto;
+  }
+  .swio .swCatalog .router button {
+    padding-inline: 3px;
+  }
+  .swExhibit h3 {
+    font-size: 21px;
+  }
+  .swFan button[aria-pressed="false"] svg {
+    width: 90%;
+    right: 5%;
+    top: 18%;
+  }
+}
+.swDrawing {
+  aspect-ratio: 1;
+  pointer-events: none;
+  overflow: hidden;
 }

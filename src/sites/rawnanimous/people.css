@@ -1,0 +1,348 @@
+.rmPeople {
+  padding-bottom: clamp(60px, 8vw, 140px);
+}
+.rmPeople .rmRule {
+  margin-bottom: clamp(28px, 3vw, 58px);
+}
+.rmCrewTitle,
+.rmCrewTitle a,
+.rmTransport,
+.rmStops,
+.rmMoment,
+.rmInscription,
+.rmFilters,
+.rmCredits a {
+  display: flex;
+  align-items: center;
+}
+.rmCrewTitle,
+.rmInscription {
+  justify-content: space-between;
+}
+.rmCrewTitle {
+  margin-bottom: clamp(44px, 5vw, 90px);
+}
+.agency .rmCrewTitle h2 {
+  font:
+    540 clamp(76px, 9.3vw, 165px)/0.95 "Onest Variable",
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.085em;
+  margin: 0;
+}
+.rmCrewTitle h2 em {
+  font:
+    italic 400 1.25em/0.8 "Instrument Serif",
+    serif;
+  letter-spacing: -0.045em;
+  color: #ff3445;
+}
+.rmCrewTitle a {
+  gap: 13px;
+  font-weight: 550;
+}
+.rmCrewTitle a i,
+.rmTransport > button {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.rmCrewTitle a i {
+  width: 46px;
+  height: 46px;
+  background: #da1427;
+  color: white;
+  transition: transform 0.4s;
+}
+.rmCrewTitle a:hover i {
+  transform: scale(1.12);
+}
+.rmCrewTitle small {
+  color: #b3b1ab;
+}
+.rmRoster {
+  display: grid;
+  grid-template-columns: 40% 53%;
+  gap: 7%;
+  align-items: start;
+}
+.rmArchive {
+  position: sticky;
+  top: max(48px, 14svh);
+  padding: 8% 2% 0;
+}
+.rmPrintStack {
+  position: relative;
+  width: 93%;
+  margin: auto;
+  aspect-ratio: 1.56;
+  perspective: 1100px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.rmPrintStack:active {
+  cursor: grabbing;
+}
+.rmPrint {
+  position: absolute;
+  inset: 0;
+  background: #f9f6ed;
+  padding: 3.2% 3.2% 0;
+  box-shadow:
+    0 10px 25px #0007,
+    0 1px 1px #0008;
+  display: grid;
+  grid-template-rows: 78% auto;
+  border-radius: 3px;
+}
+.rmPrint[aria-hidden="true"] {
+  pointer-events: none;
+}
+.rmStill {
+  overflow: hidden;
+  position: relative;
+  background: #12110e;
+}
+.rmStill > div {
+  position: absolute;
+  inset: -12% 0;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+}
+.rmInscription {
+  color: var(--ink);
+  padding-inline: 1%;
+}
+.rmInscription span {
+  font:
+    500 clamp(21px, 2.2vw, 39px)/1.05 Caveat,
+    cursive;
+  letter-spacing: -0.025em;
+}
+.rmInscription small {
+  font: 650 clamp(10px, 0.9vw, 16px)/1 monospace;
+  letter-spacing: 0.04em;
+  color: #b61522;
+  transform: rotate(-3deg);
+  border: 1px solid;
+  padding: 0.4em;
+}
+.rmTransport {
+  margin-top: clamp(34px, 3.6vw, 62px);
+  justify-content: center;
+  gap: 20px;
+}
+.rmTransport > button {
+  border: 1px solid #ffffff55;
+  width: 43px;
+  height: 43px;
+}
+.rmTransport > button:hover {
+  background: var(--paper);
+  opacity: 1;
+  color: var(--ink);
+}
+.rmTransport svg {
+  width: 19px;
+}
+.rmStops button {
+  padding: 18px 3px;
+}
+.rmStops i {
+  width: clamp(19px, 2.3vw, 35px);
+  height: 3px;
+  display: block;
+  background: #ffffff42;
+  border-radius: 8px;
+  transition: background 0.35s;
+}
+.rmStops [aria-pressed="true"] i {
+  background: #ff3548;
+}
+.rmMoment {
+  font-size: 14px;
+  font-weight: 540;
+  gap: 9px;
+  margin: 14px auto 0;
+  width: fit-content;
+  padding: 6px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rmMoment svg {
+  color: #ff4656;
+}
+.rmFilters {
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.rmFilters button {
+  position: relative;
+  isolation: isolate;
+  border-radius: 30px;
+  color: #d4d2cb;
+  padding: 10px clamp(12px, 1.25vw, 22px);
+  font-size: 15px;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.rmFilters button[aria-pressed="true"] {
+  color: #fff;
+}
+.rmFilters button span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ce1022;
+  z-index: -1;
+}
+.rmFilters sup {
+  margin-left: 6px;
+  font-size: 10px;
+}
+.rmCredits {
+  position: relative;
+}
+.rmCredits a {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid #fff3;
+  padding: 18px 0;
+  gap: 12px;
+  line-height: 1.18;
+  transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rmCredits a:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c81021;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rmCredits b {
+  font-size: clamp(18px, 1.8vw, 32px);
+  letter-spacing: -0.045em;
+  font-weight: 490;
+}
+.rmCredits a span {
+  margin-left: auto;
+  color: #c7c6c2;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.rmCredits i {
+  background: var(--paper);
+  color: var(--ink);
+  font: bold 15px Arial;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.rmCredits a:is(:hover, :focus-visible) {
+  opacity: 1;
+  padding-inline: 14px;
+  color: white;
+}
+.rmCredits a:is(:hover, :focus-visible):before {
+  transform: scaleY(1);
+}
+.rmCredits a:is(:hover, :focus-visible) span {
+  color: white;
+}
+@media (max-width: 1000px) {
+  .rmRoster {
+    grid-template-columns: 40% 55%;
+    gap: 5%;
+  }
+  .rmFilters button {
+    padding: 10px 9px;
+    font-size: 13px;
+  }
+  .rmCredits a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+    padding: 13px 0;
+  }
+  .rmCredits b {
+    font-size: 21px;
+  }
+  .rmCredits i {
+    grid-area: 1/2/3/3;
+  }
+  .rmCredits a span {
+    margin: 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .rmRoster {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .rmArchive {
+    position: relative;
+    top: auto;
+    width: min(100%, 450px);
+    margin: auto;
+    padding-top: 0;
+  }
+  .rmCrewTitle {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+  .agency .rmCrewTitle h2 {
+    font-size: clamp(64px, 18vw, 105px);
+  }
+  .rmCrewTitle a i {
+    width: 36px;
+    height: 36px;
+  }
+  .rmCrewTitle a {
+    font-size: 14px;
+  }
+  .rmFilters {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .rmFilters button {
+    padding: 11px clamp(8px, 2.4vw, 18px);
+  }
+  .rmFilters sup {
+    margin-left: 4px;
+  }
+  .rmMoment {
+    margin-top: 6px;
+  }
+  .rmTransport {
+    margin-top: 32px;
+  }
+  .rmInscription span {
+    font-size: clamp(18px, 5.5vw, 27px);
+  }
+}
+@media (max-width: 370px) {
+  .rmFilters button {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .rmFilters sup {
+    font-size: 9px;
+  }
+  .rmInscription small {
+    font-size: 9px;
+  }
+}
+@media (max-height: 620px) {
+  .rmArchive {
+    position: relative;
+    top: auto;
+  }
+}

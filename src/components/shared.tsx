@@ -110,15 +110,7 @@ export function Shows({ agency = false }) {
 }
 export const email = "business@rawtalks.in";
 export const wa = "https://wa.me/919666663616";
-export function Form({
-  type,
-  campaign = false,
-  chat = false,
-}: {
-  type: string;
-  campaign?: boolean;
-  chat?: boolean;
-}) {
+export function Form({ type, chat = false }: { type: string; chat?: boolean }) {
   const [url, set] = useState("");
   if (url)
     return (
@@ -169,32 +161,6 @@ export function Form({
           <input name="Email" required type="email" maxLength={120} />
         </label>
       </div>
-      {campaign &&
-        [
-          [
-            "Campaign goal",
-            "Brand awareness",
-            "Product launch",
-            "Lead generation",
-          ],
-          [
-            "Budget",
-            "Under ₹5 lakh",
-            "₹5–15 lakh",
-            "Above ₹15 lakh",
-            "To discuss",
-          ],
-          ["Timeline", "Within a month", "1–3 months", "3+ months"],
-        ].map(([label, ...items]) => (
-          <label key={label}>
-            {label}
-            <select name={label}>
-              {items.map((i) => (
-                <option key={i}>{i}</option>
-              ))}
-            </select>
-          </label>
-        ))}
       <label>
         {(
           {
@@ -206,8 +172,7 @@ export function Form({
         <textarea required name="Details" maxLength={750} rows={4} />
       </label>
       <button className="btn justify-self-start">
-        Prepare {chat ? "WhatsApp message" : campaign ? "brief" : "email"}{" "}
-        <ArrowUpRight size={18} />
+        Prepare {chat ? "WhatsApp message" : "email"} <ArrowUpRight size={18} />
       </button>
     </form>
   );

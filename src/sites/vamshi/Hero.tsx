@@ -79,11 +79,11 @@ export default function Hero() {
       </div>
       <figure>
         <img
-          src="/vamshi/cover.png"
+          src="/vamshi/raw-talks-120.jpg"
           fetchPriority="high"
-          width="1254"
-          height="1254"
-          alt="AI-generated portrait of Vamshi Kurapati seated in a red chair"
+          width="800"
+          height="800"
+          alt="Vamshi Kurapati listening during Raw Talks episode 120"
         />
       </figure>
     </section>

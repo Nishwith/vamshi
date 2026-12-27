@@ -8,7 +8,7 @@ import {
 } from "react-router-dom";
 import { motion, MotionConfig } from "framer-motion";
 import { useLayoutEffect, useCallback, useState } from "react";
-import Switcher from "./components/EcosystemSwitcher";
+import Showcase from "./Showcase";
 import Raw from "./sites/rawtalks";
 import { lazy, Suspense } from "react";
 const Founder = lazy(() => import("./sites/vamshi"));
@@ -25,7 +25,7 @@ function App() {
   const { pathname } = useLocation();
   const [opening, showIntro] = useState(
     () =>
-      ["/", "/rawtalks", "/rawtalks/"].includes(pathname) &&
+      ["/rawtalks", "/rawtalks/"].includes(pathname) &&
       !window.location.hash &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -41,7 +41,6 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       {opening && <Opening onEnd={endIntro} />}
-      {/* <Switcher /> */}
       <motion.div
         key={pathname}
         initial={{ opacity: 0.5 }}
@@ -49,6 +48,7 @@ function App() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <Routes>
+          <Route path="/" element={<Showcase />} />
           <Route
             path="/rawtalks"
             element={<Raw replay={() => showIntro(true)} />}
@@ -67,7 +67,7 @@ function App() {
           />
           <Route path="/rawnanimous" element={<Agency />} />
           <Route path="/swio" element={<Swio />} />
-          <Route path="*" element={<Navigate to="/rawtalks" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
     </MotionConfig>

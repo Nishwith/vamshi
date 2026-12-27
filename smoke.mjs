@@ -106,45 +106,56 @@ for (const width of [375, 1440, 768]) {
       );
       assert.match(await loc(".vkDetail h3").innerText(), /Raw Fund/);
     } else if (site === "rawnanimous") {
-      await loc(".reel").click();
-      await loc(".montage").waitFor();
+      assert.equal(await loc(".rmCredits a").count(), 11);
+      await click("Next moment");
+      assert.match(await loc(".rmMoment").getAttribute("href"), /t=350s/);
+      await loc(".rmFilters button").nth(2).click();
+      await page.waitForFunction(
+        () => document.querySelectorAll(".rmCredits a").length === 4,
+      );
+      await loc(".rmPitch .btn").click();
+      await loc(".rmTile").nth(1).click();
+      await loc(".rmGallery").waitFor();
+      await click("Still 02");
+      assert.match(await loc("dialog h2").textContent(), /Raw Experience/);
       await close();
-      for (const button of await loc(".format").all()) {
-        await button.click();
-        assert.equal(await button.getAttribute("aria-pressed"), "true");
-      }
-      await click("Start a brief ↗");
+      assert.doesNotMatch(
+        await loc("main").innerText(),
+        /Campaign snapshot|Suggested deliverables|72[.]97M|63[.]08M|9[.]89M|115[+]|4[.]6M|12[+]/i,
+      );
+      await click("Get in touch");
+      assert.equal(await loc("dialog select").count(), 0);
     } else {
       for (const i of [0, 1, 2]) {
         await loc(".router button").nth(i).click();
-        assert.equal(await loc(".services button").count(), [2, 3, 2][i]);
+        assert.equal(await loc("#Services article").count(), [2, 3, 2][i]);
       }
-      await loc(".serviceHead button").click();
-      assert.equal(await loc(".services button").count(), 5);
-      for (const button of await loc(".wall button").all()) {
-        await button.click();
-        assert.equal(
-          await loc("dialog h2").textContent(),
-          await button.locator("b").textContent(),
-        );
-        await close();
-      }
-      await loc(".track button").last().click();
+      await click("All services");
+      assert.equal(await loc("#Services article").count(), 5);
+      assert.equal(await loc(".wall").first().locator("img").count(), 9);
+      assert.equal(await loc("#WhySwio article").count(), 5);
+      assert.equal(await loc("#Process article").count(), 4);
+      await loc(".swDiscuss").first().click();
     }
     await loc("input[name=Name]").fill("Demo");
     await loc("input[name=Email]").fill("test@example.com");
     await loc("textarea").fill("Test");
     await loc("form button").click();
-    await loc("[role=status] a").waitFor();
+    if (site === "swio") {
+      await loc('[role=status] a[href^="https://wa.me/"]').waitFor();
+      await loc('[role=status] a[href^="mailto:swiocorporate@gmail.com"]').waitFor();
+    } else {
+      await loc("[role=status] a").waitFor();
+    }
   }
 }
 await page.goto(root);
-await page.locator(".switch button").click();
-await page.locator("dialog").waitFor();
-await close();
+await loc('.folio a[href="mailto:nishwithache@gmail.com"]').waitFor();
+await loc('.folio a[href="tel:+919014350017"]').waitFor();
 for (const path of ["vamshi", "rawnanimous", "swio", "rawtalks"]) {
-  await page.locator('.switch a[href="/' + path + '"]').click();
+  await page.locator('.folio nav a[href="/' + path + '"]').click();
   await page.waitForURL("**/" + path);
+  await page.goBack();
 }
 assert.deepEqual(errors, []);
 await browser.close();
