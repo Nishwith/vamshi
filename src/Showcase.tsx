@@ -17,12 +17,6 @@ export default function Showcase() {
     >
       <header>
         <div>
-          <svg width="40" height="34" viewBox="0 0 40 34" aria-hidden>
-            <path
-              d="M0 32L11 2H18L7 32ZM12 32L23 2L33 20V2H40V32H33L24 16L19 32Z"
-              fill="currentColor"
-            />
-          </svg>
           Ache Nishwith
         </div>
         <address>
