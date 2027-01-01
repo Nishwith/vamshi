@@ -50,15 +50,17 @@ export function Networks() {
 }
 export default function Hero() {
   return (
-    <section className="wrap vkCover">
-      <div>
-        <span lang="te">నమస్కారం!</span>
+    <section className="vkCover">
+      <div className="wrap">
+        <div className="vkOrigin">
+          <span lang="te">నమస్కారం!</span> Hyderabad, India
+        </div>
         <h1>
           {["Vamshi", "Kurapati"].map((name, i) => (
             <motion.span
               key={name}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -60 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ ...timing, delay: i * 0.11 }}
             >
               {name}{" "}
@@ -66,13 +68,13 @@ export default function Hero() {
           ))}
         </h1>
         <p>
-          Hyderabad entrepreneur and host of{" "}
-          <a href="/rawtalks">Raw Talks With VK</a>, a Telugu podcast about how
-          people make a living, take risks and start again.
+          Entrepreneur and host of <a href="/rawtalks">Raw Talks With VK</a>, a
+          Telugu podcast about work, money and the decisions that shape our
+          lives.
         </p>
         <div className="vkActions">
           <a className="btn" href="#Journey">
-            Explore the story
+            My journey
           </a>
           <Networks />
         </div>
@@ -86,6 +88,11 @@ export default function Hero() {
           alt="Vamshi Kurapati listening during Raw Talks episode 120"
         />
       </figure>
+      <div className="vkStripe" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
     </section>
   );
 }

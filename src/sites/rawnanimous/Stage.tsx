@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import { Play, LayoutGrid } from "lucide-react";
 import { frame, episode, type Production } from "./productions";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./opening.css";
 import Signal from "./Signal";
 
@@ -56,7 +55,7 @@ export function Stage() {
         <div className="rmLead">
           <div className="rmMeta">
             <i />
-            Hyderabad, India
+            Hyderabad, India <span>Rawnanimous Media</span>
           </div>
           <h1>
             {["Made in", "Telugu."].map((line, i) => (
@@ -84,8 +83,8 @@ export function Stage() {
           transition={{ delay: 0.32, duration: 0.55 }}
         >
           <p>
-            Explore Telugu interviews, music sessions and live shows from the
-            Raw Talks team.
+            Telugu interviews, music sessions and live shows from the Raw Talks
+            team.
           </p>
           <div>
             <a className="btn" href="#Work">

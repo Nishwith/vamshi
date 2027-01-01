@@ -117,55 +117,39 @@ gl_FragColor=vec4(c,1.);
     model.add(ball);
   }
   scene.add(model);
-  const hero = canvas.closest(".swSky") as HTMLElement;
-  let tx = 0,
-    ty = 0,
+  // Keep the mark front-facing at rest. Render only when the view changes.
+  let targetX = 0,
+    targetY = 0,
     frame = 0,
-    visible = false,
-    started = 0,
-    last = 0;
+    last = 0,
+    visible = false;
+  function requestDraw() {
+    if (visible && !frame) frame = requestAnimationFrame(draw);
+  }
   function draw(now: number) {
-    if (!started) started = now;
-    const elapsed = (now - started) / 1000,
-      blend = 1 - Math.exp(-Math.min(now - last, 60) / 135);
+    frame = 0;
+    const blend = 1 - Math.exp(-Math.min(now - last, 40) / 130);
     last = now;
-    const scroll = Math.max(
-      0,
-      Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight),
-    );
-    const intro = Math.pow(Math.max(0, 1 - elapsed / 1.45), 4);
-    model.rotation.y +=
-      (tx * 0.48 +
-        scroll * 1.42 +
-        Math.sin(elapsed * 0.8) * 0.038 -
-        model.rotation.y) *
-      blend;
-    model.rotation.x +=
-      (ty * 0.27 -
-        scroll * 0.27 +
-        0.04 * Math.sin(elapsed * 1.18) -
-        model.rotation.x) *
-      blend;
-    model.rotation.z = tx * 0.025 + scroll * 0.16 - intro * 0.28;
-    model.position.y = 0.55 * Math.sin(elapsed * 1.45) - intro * 3;
-    model.scale.setScalar(1 - intro * 0.24 - scroll * 0.13);
+    const dx = targetX - model.rotation.x,
+      dy = targetY - model.rotation.y;
+    if (Math.abs(dx) + Math.abs(dy) > 0.00015) {
+      model.rotation.x += dx * blend;
+      model.rotation.y += dy * blend;
+      requestDraw();
+    } else model.rotation.set(targetX, targetY, 0);
     renderer.render(scene, camera);
     canvas.style.opacity = "1";
-    if (visible) frame = requestAnimationFrame(draw);
   }
   function pointer(e: PointerEvent) {
+    if (e.pointerType !== "mouse") return;
     const box = canvas.getBoundingClientRect();
-    tx = Math.max(
-      -1,
-      Math.min(1, ((e.clientX - box.left) / box.width) * 2 - 1),
-    );
-    ty = Math.max(
-      -1,
-      Math.min(1, ((e.clientY - box.top) / box.height) * 2 - 1),
-    );
+    targetX = ((e.clientY - box.top) / box.height - 0.5) * 0.092;
+    targetY = ((e.clientX - box.left) / box.width - 0.5) * 0.144;
+    requestDraw();
   }
   function reset() {
-    tx = ty = 0;
+    targetX = targetY = 0;
+    requestDraw();
   }
   const resize = new ResizeObserver(() => {
     const w = Math.min(
@@ -173,27 +157,29 @@ gl_FragColor=vec4(c,1.);
       Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)),
     );
     renderer.setSize(w, Math.round((w * 64) / 72), false);
+    requestDraw();
   });
   resize.observe(canvas);
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    cancelAnimationFrame(frame);
-    if (visible) frame = requestAnimationFrame(draw);
+    if (visible) requestDraw();
+    else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   });
   view.observe(canvas);
-  hero.addEventListener("pointermove", pointer);
-  hero.addEventListener("pointerleave", reset);
-  hero.addEventListener("pointercancel", reset);
-  hero.addEventListener("pointerup", reset);
+  canvas.addEventListener("pointermove", pointer);
+  canvas.addEventListener("pointerleave", reset);
+  canvas.addEventListener("pointercancel", reset);
   return () => {
     visible = false;
     cancelAnimationFrame(frame);
     view.disconnect();
     resize.disconnect();
-    hero.removeEventListener("pointermove", pointer);
-    hero.removeEventListener("pointerleave", reset);
-    hero.removeEventListener("pointercancel", reset);
-    hero.removeEventListener("pointerup", reset);
+    canvas.removeEventListener("pointermove", pointer);
+    canvas.removeEventListener("pointerleave", reset);
+    canvas.removeEventListener("pointercancel", reset);
     tube.dispose();
     sphere.dispose();
     material.dispose();

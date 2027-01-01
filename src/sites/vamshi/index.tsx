@@ -10,6 +10,7 @@ import "@fontsource-variable/onest";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource/noto-serif-telugu/telugu-600.css";
 import "./founder.css";
+import "./cover.css";
 function Journey() {
   const { ref, index, set } = useChapters(journey.length);
   return (

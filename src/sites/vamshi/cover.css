@@ -1,0 +1,355 @@
+.vkHeader {
+  color: white;
+  font:
+    500 14px "Inter Variable",
+    sans-serif;
+}
+.vkHeader .wrap {
+  border-color: #ffffff36;
+}
+.vkHeader svg,
+.vkCover {
+  --accent: #ff3731;
+}
+.founder .vkHeader .btn,
+.founder .vkCover .btn {
+  border-radius: 999px;
+  font-weight: 620;
+  transition:
+    color 0.28s,
+    background 0.28s,
+    border-color 0.28s;
+}
+.vkHeader .btn {
+  border: 1px solid #ffffff70;
+  background: transparent;
+}
+.vkHeader .btn:hover,
+.vkCover .btn:hover {
+  background: white;
+  color: #101010;
+  transform: none;
+}
+.vkCover .btn:before {
+  content: "";
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(
+    to right,
+    currentColor 36%,
+    transparent 36% 64%,
+    currentColor 64%
+  );
+  transform: skewX(-21deg);
+  margin-right: 3px;
+}
+.vkCover {
+  position: relative;
+  isolation: isolate;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+.vkCover .wrap {
+  position: relative;
+  padding-block: clamp(55px, 7svh, 116px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  min-height: min(calc(100svh - 82px), 70vw, 1000px);
+}
+.vkOrigin {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #d2cfce;
+  font:
+    500 11px "JetBrains Mono Variable",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vkOrigin span {
+  font:
+    600 18px/1.6 "Noto Serif Telugu",
+    serif;
+  letter-spacing: 0;
+  color: white;
+  padding: 4px 18px 0 0;
+  border-right: 1px solid #ffffff60;
+}
+.vkCover h1 {
+  font:
+    820 min(7.85vw, 120px)/0.97 "Unbounded Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  transform: skewX(-10deg);
+  margin: clamp(24px, 4svh, 62px) 0;
+  position: relative;
+}
+.vkCover h1 span {
+  display: block;
+}
+.vkCover h1 span + span {
+  color: var(--accent);
+}
+.vkCover p {
+  font:
+    420 clamp(16px, 1.32vw, 22px)/1.5 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.024em;
+  color: #cacaca;
+  max-width: 38ch;
+  margin: 0;
+}
+.vkCover p a {
+  color: white;
+  font-weight: 650;
+}
+.vkCover .vkActions {
+  display: flex;
+  align-items: center;
+  margin-top: 34px;
+  gap: 18px;
+}
+.vkCover .btn {
+  background: #ec201e;
+}
+.vkCover .vkNetworks a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.vkCover .vkNetworks svg {
+  width: 19px;
+}
+.vkCover .vkNetworks a:hover {
+  background: white;
+  color: black;
+}
+.vkCover figure {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(75%, 1340px);
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vkCover img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(100%, 124cqh);
+  height: auto;
+  clip-path: polygon(
+    41% 0,
+    100% 0,
+    100% 100%,
+    30% 100%,
+    30% 87%,
+    0 87%,
+    0 33%,
+    41% 33%
+  );
+  mask-image: linear-gradient(90deg, transparent 13%, #000 53%);
+  transform-origin: 70% 33%;
+}
+.vkCover figure:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, black, transparent 24%);
+}
+.vkStripe {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  transform: skew(-25deg);
+  display: flex;
+  gap: 6px;
+}
+.vkStripe i {
+  width: 13px;
+  height: 36px;
+  background: var(--accent);
+}
+.vkStripe i:first-child {
+  opacity: 0.34;
+}
+.vkStripe i:nth-child(2) {
+  opacity: 0.68;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vkCover img {
+    animation: vkSettle 1.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  @keyframes vkSettle {
+    from {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+@media (min-width: 1800px) {
+  .vkCover figure {
+    right: calc((100vw - 1800px) / 2);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
+@media (max-width: 1050px) {
+  .vkCover p {
+    max-width: 44vw;
+  }
+  .vkCover .vkActions {
+    gap: 10px;
+  }
+  .vkCover .btn {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .vkCover .wrap {
+    min-height: 0;
+    padding-block: min(79vw, 52svh) 30px;
+  }
+  .vkCover figure {
+    width: 100%;
+    height: min(98vw, 67svh);
+    max-width: min(620px, 74svh);
+  }
+  .vkCover img {
+    width: 121%;
+    max-width: none;
+    right: -5%;
+    top: -3%;
+  }
+  .vkCover figure:after {
+    background: linear-gradient(0deg, black 3%, transparent 40%);
+  }
+  .vkOrigin {
+    position: absolute;
+    top: 28px;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    font-size: 9px;
+  }
+  .vkOrigin span {
+    border: 0;
+    font-size: 15px;
+  }
+  .vkCover h1 {
+    font-size: min(13.8vw, 85px);
+    margin: 0 0 18px 1%;
+  }
+  .vkCover p {
+    max-width: 43ch;
+    font-size: 15px;
+  }
+  .vkCover .vkActions {
+    margin-top: 18px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .vkCover .vkNetworks {
+    gap: 6px;
+  }
+  .vkStripe {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 1/1) {
+  .vkCover .wrap {
+    padding: 35px 0;
+  }
+  .vkCover figure {
+    width: 65%;
+    height: 100%;
+  }
+  .vkCover img {
+    width: 100%;
+    right: 0;
+    top: 0;
+  }
+  .vkOrigin {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .vkCover h1 {
+    font-size: 8.5vw;
+  }
+  .vkCover p {
+    max-width: 50%;
+  }
+  .vkCover .vkActions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 380px) {
+  .vkCover .vkNetworks a {
+    width: 36px;
+    height: 36px;
+  }
+  .vkCover .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 2/1) {
+  .vkCover figure {
+    right: max(0px, (100vw - 1660px)/2);
+    mask-image: linear-gradient(90deg, #000 89%, transparent);
+  }
+}
+@media (max-height: 540px) and (min-width: 560px) {
+  .vkCover .wrap {
+    min-height: calc(100svh - 54px);
+    padding-block: 14px;
+  }
+  .vkCover h1 {
+    font-size: min(8vw, 14svh);
+    margin: 10px 0 14px;
+  }
+  .vkCover p {
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: min(51vw, 40ch);
+  }
+  .vkCover .vkActions {
+    margin-top: 12px;
+  }
+  .vkCover .vkNetworks a {
+    width: 35px;
+    height: 35px;
+  }
+  .vkCover .btn {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .vkCover img {
+    width: min(100%, 125cqh);
+  }
+}
+@media (max-width: 380px) and (max-height: 610px) {
+  .vkCover .wrap {
+    padding-block: 73vw 18px;
+  }
+  .vkCover .vkActions {
+    margin-top: 12px;
+  }
+}

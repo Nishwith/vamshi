@@ -5,7 +5,7 @@ import { Enquiry } from "./Enquiry";
 import { services, clients } from "../../data/business";
 import { Sequences } from "./Sequences";
 import { Spiral } from "./Spiral";
-import "@fontsource-variable/onest";
+import "@fontsource-variable/manrope";
 import "@fontsource/instrument-serif/400-italic.css";
 
 const marks = [
@@ -91,21 +91,21 @@ export default function Swio() {
         </header>
         <div className="swHero wrap">
           <div className="swIntro">
-            <motion.div {...reveal} className="swLabel">
-              One Stop Business Solution
-            </motion.div>
             <h1>
-              {["Swio -", "One Stop", "Solution"].map((word, i) => (
-                <span key={word}>
-                  <motion.span
-                    initial={reduced ? false : { y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.88, delay: 0.09 * i, ease }}
-                  >
-                    {i === 2 ? <em>{word}</em> : word}{" "}
-                  </motion.span>
-                </span>
-              ))}
+              <motion.span
+                initial={reduced ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.68, ease }}
+              >
+                Swio
+              </motion.span>
+              <motion.span
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.12, ease }}
+              >
+                One Stop Business Solution
+              </motion.span>
             </h1>
             <motion.div
               {...reveal}
@@ -125,8 +125,45 @@ export default function Swio() {
               </div>
             </motion.div>
           </div>
-          <Spiral />
+          <div className="swModel">
+            <Spiral />
+          </div>
         </div>
+        <nav
+          className="swPaths wrap"
+          aria-label="Find services by business stage"
+        >
+          {stages.map((name, i) => (
+            <a
+              key={name}
+              href="#Services"
+              onClick={() => {
+                set(i);
+                pick(-1);
+              }}
+            >
+              <svg viewBox="0 0 42 36" width="42" aria-hidden="true">
+                {Array.from({ length: 4 }, (_, j) => (
+                  <path
+                    key={j}
+                    d={
+                      i === 0
+                        ? "M3 " + (31 - j * 7) + "h" + (34 - j * 7)
+                        : i === 1
+                          ? "M" + (6 + j * 10) + " 7l-4 22"
+                          : "M" + (4 + j * 10) + " 32v-" + (6 + j * 7)
+                    }
+                    style={{ transitionDelay: j * 0.045 + "s" }}
+                  />
+                ))}
+              </svg>
+              <span>
+                <small>0{i + 1}</small>
+                {name}
+              </span>
+            </a>
+          ))}
+        </nav>
       </div>
       <section id="Clients" aria-label="Swio clients">
         <div className="wrap swLogos">
