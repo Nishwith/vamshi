@@ -556,6 +556,15 @@ html:has(.raw)::-webkit-scrollbar {
   .raw .studio .intro {
     padding-top: 26px;
   }
+  .raw .studio .intro p {
+    max-width: 100%;
+    font-size: clamp(16px, 4.8vw, 21px);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .raw .studio .intro strong {
+    display: block;
+  }
 }
 
 .rawWordmark {

@@ -30,19 +30,6 @@
   color: #101010;
   transform: none;
 }
-.vkCover .btn:before {
-  content: "";
-  width: 10px;
-  height: 14px;
-  background: linear-gradient(
-    to right,
-    currentColor 36%,
-    transparent 36% 64%,
-    currentColor 64%
-  );
-  transform: skewX(-21deg);
-  margin-right: 3px;
-}
 .vkCover {
   position: relative;
   isolation: isolate;
