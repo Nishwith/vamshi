@@ -30,8 +30,10 @@ for (const width of [375, 1440, 768]) {
       await size(6);
       assert.equal(
         await loc(".openEp h3").first().innerText(),
-        "Pattabhi Vemulapati",
+        "Hanu Raghavapudi",
       );
+      assert.equal(await loc(".openEp h3").nth(1).innerText(), "Pattabhi Vemulapati");
+      assert.equal(await loc(".latest img").getAttribute("src"), "/GiOCJp5idZY.jpg");
       await loc(".latest").click();
       await loc(".videoFrame").waitFor();
       assert.equal(await loc("dialog .listenIcons a").count(), 3);
@@ -52,7 +54,7 @@ for (const width of [375, 1440, 768]) {
       await loc(".save").first().click();
       await loc(".libraryTools select").selectOption("Latest");
       await click("Show All");
-      await size(25);
+      await size(26);
       for (const button of await loc(".openEp").all()) {
         await button.click();
         assert.equal(await loc(".chapter").count(), 0);

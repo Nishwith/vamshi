@@ -24,6 +24,23 @@ export type Episode = {
 };
 export const episodes: Episode[] = [
   {
+    id: "GiOCJp5idZY",
+    guest: "Hanu Raghavapudi",
+    num: "",
+    category: 2,
+    date: "2027-01-02",
+    duration: "01:13:02",
+    views: "19.8K",
+    role: "Film director · The making of Sita Ramam and working with Prabhas on Fauzi",
+    chapters: [
+      "00:00 Introduction",
+      "03:43 The Ramayana and Mahabharata in his films",
+      "45:58 The letter that inspired Sita Ramam",
+      "01:06:26 Working with Prabhas",
+      "01:08:37 The story behind Fauzi",
+    ],
+  },
+  {
     id: "iMgW4ouhDAo",
     guest: "Pattabhi Vemulapati",
     num: "",
